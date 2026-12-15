@@ -2,6 +2,8 @@
 
 A simple, secure to-do list web app with user accounts — built for the ATF AI Challenge warm-up exercise.
 
+**Built by Team IntegraFlow.**
+
 **Live app:** https://clearlist-c8w4.onrender.com
 
 > Hosted on Render's free tier: if nobody has used the app for ~15 minutes, the first page load can take up to a minute while the server wakes up. After that it is fast.

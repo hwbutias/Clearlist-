@@ -6,6 +6,7 @@
 
 const state = {
   user: null,
+  checkedSession: false, // true once we've asked the server who is logged in
   lists: [],
   listId: null,
   list: null,
@@ -468,9 +469,13 @@ function syncSidebarCount() {
 
 async function ensureUser() {
   if (state.user) return true;
+  // Once we know the visitor is signed out, moving between login and sign-up needs no round trip.
+  // (Login, sign-up and any 401 response update state.user directly.)
+  if (state.checkedSession) return false;
   try {
     const { user } = await api('GET', '/auth/me');
     state.user = user;
+    state.checkedSession = true;
     return Boolean(user);
   } catch {
     return false;

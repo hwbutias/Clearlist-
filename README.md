@@ -128,7 +128,7 @@ test/           API integration tests
 
 ## Known issues and limitations
 
-- **Cold starts:** on Render's free plan the server sleeps after ~15 minutes idle; the first request then takes up to a minute.
+- **Cold starts:** Render's free plan puts the server to sleep after ~15 minutes without traffic. A scheduled GitHub Action (`.github/workflows/keepalive.yml`) visits the app every 10 minutes to keep it awake; if GitHub delays that job, the first request can still take a few seconds.
 - **Free database lifetime:** Render's free PostgreSQL expires 30 days after creation (mid-January 2027). It needs upgrading to a paid plan to keep the data beyond that.
 - **No password reset or email verification** — there is no email sending; an account's email is not confirmed.
 - **No list sharing or drag-and-drop reordering** — items are ordered open-first, then by when they were added.
